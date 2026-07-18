@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Admin Dashboard - Minor Web Project</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="A premium, responsive SaaS style CRUD dashboard built with HTML, CSS, Bootstrap 5, and JavaScript. Perform simulated REST API actions on users.">
+    <meta name="author" content="Minor Project Developer">
+
+    <!-- CSS CDNs -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-2" id="mainNavbar">
+        <div class="container">
+            <!-- Brand Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#" id="navbarBrandLink">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#brandGrad)" />
+                    <path d="M9 16H23" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M16 9V23" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="brandGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#2563EB" />
+                            <stop offset="1" stop-color="#4F46E5" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="brand-text">SaaS CRUD</span>
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Content -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- Search bar in header -->
+                <div class="ms-lg-4 me-auto my-3 my-lg-0 search-input-group">
+                    <div class="search-icon-wrapper">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control search-control" id="headerSearchInput" placeholder="Search by name, username, email, phone..." aria-label="Search users">
+                    </div>
+                </div>
+
+                <!-- Utilities -->
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Theme Toggle Switch -->
+                    <div class="theme-switch-wrapper me-2">
+                        <label class="theme-switch" for="themeCheckbox" aria-label="Toggle Dark Mode">
+                            <input type="checkbox" id="themeCheckbox">
+                            <span class="slider">
+                                <i class="bi bi-sun"></i>
+                                <i class="bi bi-moon-stars-fill"></i>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Quick Action -->
+                    <button class="btn btn-grad-primary d-flex align-items-center gap-2" id="navbarAddUserBtn" data-bs-toggle="modal" data-bs-target="#userFormModal">
+                        <i class="bi bi-person-plus-fill"></i>
+                        <span>Add User</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-4 flex-grow-1">
+        
+        <!-- Hero Section -->
+        <section class="hero-section text-center text-lg-start" data-aos="fade-down" data-aos-duration="800" id="heroBanner">
+            <div class="hero-shapes"></div>
+            <div class="hero-content row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill font-weight-bold animate__animated animate__pulse animate__infinite">SaaS Admin Panel</span>
+                    <h1 class="display-5 fw-bold mb-3">CRUD Management Console</h1>
+                    <p class="lead text-muted mb-4">
+                        Monitor active user profiles, perform simulated HTTP method requests (GET, POST, PUT, DELETE), analyze stats, and download reports instantly.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2">
+                        <button class="btn btn-grad-primary" id="heroAddUserBtn" data-bs-toggle="modal" data-bs-target="#userFormModal">
+                            <i class="bi bi-plus-circle me-1"></i> Create Record
+                        </button>
+                        <button class="btn btn-outline-custom" id="heroExportCsvBtn">
+                            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center d-none d-lg-block">
+                    <!-- Inline Dashboard Illustration -->
+                    <svg width="340" height="240" viewBox="0 0 340 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="animate__animated animate__fadeInRight">
+                        <rect width="340" height="240" rx="16" fill="url(#heroBgGrad)" />
+                        <!-- Bar chart elements -->
+                        <rect x="50" y="160" width="30" height="50" rx="6" fill="#2563EB" opacity="0.8" />
+                        <rect x="100" y="100" width="30" height="110" rx="6" fill="#4F46E5" opacity="0.8" />
+                        <rect x="150" y="130" width="30" height="80" rx="6" fill="#10B981" opacity="0.8" />
+                        <rect x="200" y="70" width="30" height="140" rx="6" fill="#F59E0B" opacity="0.8" />
+                        <rect x="260" y="110" width="30" height="100" rx="6" fill="#EF4444" opacity="0.8" />
+                        <!-- Grid lines -->
+                        <line x1="40" y1="210" x2="300" y2="210" stroke="var(--border-color)" stroke-width="2" />
+                        <circle cx="115" cy="80" r="8" fill="#4F46E5" />
+                        <circle cx="215" cy="50" r="8" fill="#F59E0B" />
+                        <!-- Linear gradients -->
+                        <defs>
+                            <linearGradient id="heroBgGrad" x1="0" y1="0" x2="340" y2="240" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="rgba(37, 99, 235, 0.05)" />
+                                <stop offset="1" stop-color="rgba(79, 70, 229, 0.05)" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Banner Grid -->
+        <section class="row g-4 mb-4" id="statsContainer">
+            <!-- Total Users Card -->
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100" data-aos-duration="600">
+                <div class="glass-card glass-card-hover p-4 d-flex flex-column h-100">
+                    <div class="stat-card-icon icon-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <span class="stat-card-num" id="statTotalUsers">0</span>
+                    <span class="stat-card-label">Total Users</span>
+                </div>
+            </div>
+            <!-- Displayed Users Card -->
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200" data-aos-duration="600">
+                <div class="glass-card glass-card-hover p-4 d-flex flex-column h-100">
+                    <div class="stat-card-icon icon-success">
+                        <i class="bi bi-eye-fill"></i>
+                    </div>
+                    <span class="stat-card-num" id="statDisplayedUsers">0</span>
+                    <span class="stat-card-label">Displayed Users</span>
+                </div>
+            </div>
+            <!-- Edited Users Card -->
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300" data-aos-duration="600">
+                <div class="glass-card glass-card-hover p-4 d-flex flex-column h-100">
+                    <div class="stat-card-icon icon-warning">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <span class="stat-card-num" id="statEditedUsers">0</span>
+                    <span class="stat-card-label">Edited Users</span>
+                </div>
+            </div>
+            <!-- Deleted Users Card -->
+            <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="400" data-aos-duration="600">
+                <div class="glass-card glass-card-hover p-4 d-flex flex-column h-100">
+                    <div class="stat-card-icon icon-danger">
+                        <i class="bi bi-trash-fill"></i>
+                    </div>
+                    <span class="stat-card-num" id="statDeletedUsers">0</span>
+                    <span class="stat-card-label">Deleted Users</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Controls Panel -->
+        <section class="glass-card controls-container d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4" data-aos="fade-up" data-aos-duration="600" id="controlsPanel">
+            <!-- Left filters -->
+            <div class="d-flex flex-wrap align-items-center gap-2 w-100 w-lg-auto">
+                <div class="d-flex align-items-center gap-2">
+                    <label for="companyFilter" class="small fw-semibold text-muted text-nowrap">Filter Company:</label>
+                    <select class="form-select filter-select" id="companyFilter" aria-label="Filter by Company">
+                        <option value="">All Companies</option>
+                    </select>
+                </div>
+                <div class="d-flex align-items-center gap-2 ms-lg-2">
+                    <label for="itemsPerPageSelect" class="small fw-semibold text-muted text-nowrap">Show:</label>
+                    <select class="form-select filter-select py-1" style="min-width: 80px;" id="itemsPerPageSelect" aria-label="Items per page">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Right actions (exports) -->
+            <div class="d-flex flex-wrap align-items-center gap-2 w-100 w-lg-auto">
+                <button class="btn btn-outline-custom d-flex align-items-center gap-1 py-2 px-3" id="btnExportJSON" title="Download data as JSON">
+                    <i class="bi bi-filetype-json"></i>
+                    <span class="d-none d-sm-inline">JSON</span>
+                </button>
+                <button class="btn btn-outline-custom d-flex align-items-center gap-1 py-2 px-3" id="btnExportCSV" title="Export table to CSV">
+                    <i class="bi bi-file-earmark-spreadsheet"></i>
+                    <span class="d-none d-sm-inline">CSV</span>
+                </button>
+                <button class="btn btn-outline-custom d-flex align-items-center gap-1 py-2 px-3" id="btnPrintTable" title="Print user list">
+                    <i class="bi bi-printer"></i>
+                    <span class="d-none d-sm-inline">Print</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Content Table Container -->
+        <section class="glass-card p-0 mb-4" data-aos="fade-up" data-aos-duration="600" id="mainContentArea">
+            
+            <!-- Table Component -->
+            <div class="table-responsive table-responsive-wrapper" id="usersTableWrapper">
+                <table class="table table-hover table-custom" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th id="sort-id" style="width: 80px;">ID <i class="bi bi-arrow-down-up"></i></th>
+                            <th id="sort-name">Name <i class="bi bi-arrow-down-up"></i></th>
+                            <th id="sort-username">Username <i class="bi bi-arrow-down-up"></i></th>
+                            <th id="sort-email">Email <i class="bi bi-arrow-down-up"></i></th>
+                            <th id="sort-phone">Phone <i class="bi bi-arrow-down-up"></i></th>
+                            <th id="sort-website">Website <i class="bi bi-arrow-down-up"></i></th>
+                            <th id="sort-company">Company <i class="bi bi-arrow-down-up"></i></th>
+                            <th class="text-center" style="width: 140px; cursor: default;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Loading Skeleton (hidden by default, active while fetching) -->
+            <div id="tableSkeleton" class="d-none">
+                <div class="table-responsive table-responsive-wrapper">
+                    <table class="table table-custom">
+                        <tbody>
+                            <tr class="skeleton-row">
+                                <td style="width: 80px;"><div class="skeleton-bar" style="width: 40px;"></div></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="skeleton-circle"></div>
+                                        <div>
+                                            <div class="skeleton-bar mb-1" style="width: 100px;"></div>
+                                            <div class="skeleton-bar" style="width: 60px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><div class="skeleton-bar" style="width: 80px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 130px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 100px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 90px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 100px;"></div></td>
+                                <td><div class="d-flex gap-1 justify-content-center"><div class="skeleton-circle" style="width:28px; height:28px;"></div><div class="skeleton-circle" style="width:28px; height:28px;"></div></div></td>
+                            </tr>
+                            <tr class="skeleton-row">
+                                <td><div class="skeleton-bar" style="width: 30px;"></div></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="skeleton-circle"></div>
+                                        <div>
+                                            <div class="skeleton-bar mb-1" style="width: 110px;"></div>
+                                            <div class="skeleton-bar" style="width: 70px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><div class="skeleton-bar" style="width: 90px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 140px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 90px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 80px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 90px;"></div></td>
+                                <td><div class="d-flex gap-1 justify-content-center"><div class="skeleton-circle" style="width:28px; height:28px;"></div><div class="skeleton-circle" style="width:28px; height:28px;"></div></div></td>
+                            </tr>
+                            <tr class="skeleton-row">
+                                <td><div class="skeleton-bar" style="width: 30px;"></div></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="skeleton-circle"></div>
+                                        <div>
+                                            <div class="skeleton-bar mb-1" style="width: 120px;"></div>
+                                            <div class="skeleton-bar" style="width: 50px;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><div class="skeleton-bar" style="width: 75px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 120px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 110px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 100px;"></div></td>
+                                <td><div class="skeleton-bar" style="width: 110px;"></div></td>
+                                <td><div class="d-flex gap-1 justify-content-center"><div class="skeleton-circle" style="width:28px; height:28px;"></div><div class="skeleton-circle" style="width:28px; height:28px;"></div></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Beautiful Empty State -->
+            <div class="state-panel d-none" id="emptyStatePanel">
+                <!-- SVG Folder Vector -->
+                <svg width="180" height="140" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="30" width="160" height="100" rx="12" fill="var(--border-color)" opacity="0.3"/>
+                    <path d="M10 42C10 35.3726 15.3726 30 22 30H60L75 45H158C164.627 45 170 50.3726 170 57V118C170 124.627 164.627 130 158 130H22C15.3726 130 10 124.627 10 118V42Z" fill="var(--border-color)" opacity="0.5"/>
+                    <circle cx="90" cy="85" r="22" stroke="var(--primary)" stroke-width="4" stroke-dasharray="4 4" />
+                    <line x1="105" y1="100" x2="120" y2="115" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <h3 class="state-title">No Users Found</h3>
+                <p class="state-desc">We couldn't find any users matching your criteria. Try adjusting your filter, typing another query, or create a brand new profile record.</p>
+                <button class="btn btn-grad-primary" data-bs-toggle="modal" data-bs-target="#userFormModal">
+                    <i class="bi bi-person-plus-fill me-1"></i> Add User
+                </button>
+            </div>
+
+            <!-- Error State Component -->
+            <div class="state-panel d-none" id="errorStatePanel">
+                <!-- SVG Alert Cloud -->
+                <svg width="180" height="140" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="30" width="160" height="100" rx="12" fill="rgba(239, 68, 68, 0.05)" />
+                    <circle cx="90" cy="70" r="28" fill="rgba(239, 68, 68, 0.1)" />
+                    <path d="M90 54V76" stroke="var(--danger)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="90" cy="86" r="3" fill="var(--danger)"/>
+                </svg>
+                <h3 class="state-title text-danger">Connection Failed</h3>
+                <p class="state-desc">An error occurred while attempting to synchronize with the REST API. Please check your network and try again.</p>
+                <button class="btn btn-grad-danger px-4" id="btnRetryFetch">
+                    <i class="bi bi-arrow-clockwise me-1"></i> Retry Connection
+                </button>
+            </div>
+
+            <!-- Table Pagination Controller -->
+            <div class="pagination-container" id="paginationControlsContainer">
+                <span class="pagination-info" id="paginationInfoText">Showing 0 to 0 of 0 entries</span>
+                <nav>
+                    <div class="pagination pagination-nav" id="paginationList">
+                        <!-- Appended by JS -->
+                    </div>
+                </nav>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="mainFooter">
+        <div class="container text-center">
+            <div class="d-flex justify-content-center gap-3 mb-2">
+                <a href="https://github.com" target="_blank" class="footer-social-link" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" class="footer-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+            <p class="mb-0">&copy; 2026 SaaS CRUD Console. Designed for Web Development Minor Project.</p>
+            <small class="text-muted">Simulated CRUD actions integrated with JSONPlaceholder API.</small>
+        </div>
+    </footer>
+
+    <!-- Floating Scroll to Top -->
+    <button class="btn btn-scroll-top" id="btnScrollTop" aria-label="Scroll to top" title="Scroll to Top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Loader Overlay (for operations like delete, create, update simulated delay) -->
+    <div class="loader-overlay" id="loadingOverlay">
+        <div class="spinner-premium"></div>
+        <span class="loader-text" id="loadingOverlayText">Syncing server database...</span>
+    </div>
+
+    <!-- Modals SECTION -->
+
+    <!-- Form modal (Reused for CREATE and EDIT) -->
+    <div class="modal fade" id="userFormModal" tabindex="-1" aria-labelledby="userFormModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title fw-bold" id="userFormModalTitle">Create User Record</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="formModalCloseBtn"></button>
+                </div>
+                <form id="userForm" novalidate>
+                    <div class="modal-body modal-body-custom">
+                        <!-- Hidden inputs for mapping edit properties -->
+                        <input type="hidden" id="formUserId" value="">
+                        
+                        <div class="row g-3">
+                            <!-- Basic details section header -->
+                            <div class="col-12">
+                                <h6 class="text-primary fw-bold mb-0 border-bottom pb-2"><i class="bi bi-person-fill me-1"></i> Personal Profile Info</h6>
+                            </div>
+                            
+                            <!-- Full Name -->
+                            <div class="col-md-6">
+                                <label for="formFullName" class="form-label form-label-custom">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formFullName" required placeholder="e.g. John Doe">
+                                <div class="invalid-feedback">Full name is required.</div>
+                            </div>
+                            <!-- Username -->
+                            <div class="col-md-6">
+                                <label for="formUsername" class="form-label form-label-custom">Username <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formUsername" required placeholder="e.g. johndoe99">
+                                <div class="invalid-feedback">Username is required.</div>
+                            </div>
+                            <!-- Email -->
+                            <div class="col-md-6">
+                                <label for="formEmail" class="form-label form-label-custom">Email Address <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control form-control-custom" id="formEmail" required placeholder="e.g. johndoe@example.com">
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                            <!-- Phone -->
+                            <div class="col-md-6">
+                                <label for="formPhone" class="form-label form-label-custom">Phone Number <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formPhone" required placeholder="e.g. 1-770-736-8031 x56442">
+                                <div class="invalid-feedback">Phone number is required.</div>
+                            </div>
+                            <!-- Website -->
+                            <div class="col-md-6">
+                                <label for="formWebsite" class="form-label form-label-custom">Website</label>
+                                <input type="text" class="form-control form-control-custom" id="formWebsite" placeholder="e.g. example.com">
+                            </div>
+                            <!-- Company -->
+                            <div class="col-md-6">
+                                <label for="formCompany" class="form-label form-label-custom">Company Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formCompany" required placeholder="e.g. Deckow-Crist">
+                                <div class="invalid-feedback">Company name is required.</div>
+                            </div>
+
+                            <!-- Address profile section header -->
+                            <div class="col-12 mt-4">
+                                <h6 class="text-primary fw-bold mb-0 border-bottom pb-2"><i class="bi bi-geo-alt-fill me-1"></i> Address details</h6>
+                            </div>
+                            <!-- Street -->
+                            <div class="col-md-6">
+                                <label for="formStreet" class="form-label form-label-custom">Street</label>
+                                <input type="text" class="form-control form-control-custom" id="formStreet" placeholder="e.g. Kulas Light">
+                            </div>
+                            <!-- Suite -->
+                            <div class="col-md-6">
+                                <label for="formSuite" class="form-label form-label-custom">Suite</label>
+                                <input type="text" class="form-control form-control-custom" id="formSuite" placeholder="e.g. Apt. 556">
+                            </div>
+                            <!-- City -->
+                            <div class="col-md-6">
+                                <label for="formCity" class="form-label form-label-custom">City</label>
+                                <input type="text" class="form-control form-control-custom" id="formCity" placeholder="e.g. Gwenborough">
+                            </div>
+                            <!-- Zipcode -->
+                            <div class="col-md-6">
+                                <label for="formZipcode" class="form-label form-label-custom">Zipcode</label>
+                                <input type="text" class="form-control form-control-custom" id="formZipcode" placeholder="e.g. 92998-3874">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer modal-footer-custom">
+                        <button type="button" class="btn btn-outline-custom" data-bs-dismiss="modal" id="formResetBtn">Cancel</button>
+                        <button type="submit" class="btn btn-grad-primary" id="formSubmitBtn">Save Record</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Details Modal (Card Display) -->
+    <div class="modal fade" id="userDetailsModal" tabindex="-1" aria-labelledby="userDetailsModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title fw-bold" id="userDetailsModalTitle">User Profile Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="detailsModalCloseBtn"></button>
+                </div>
+                <div class="modal-body modal-body-custom">
+                    <div class="details-profile-header">
+                        <img id="detailAvatar" src="" alt="Avatar" class="details-avatar">
+                        <h4 id="detailName" class="details-name">--</h4>
+                        <span id="detailUsername" class="details-username">@--</span>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="detail-item-box">
+                            <span class="detail-item-label">User ID</span>
+                            <span class="detail-item-value" id="detailId">--</span>
+                        </div>
+                        <div class="detail-item-box">
+                            <span class="detail-item-label">Company</span>
+                            <span class="detail-item-value" id="detailCompany">--</span>
+                        </div>
+                        <div class="detail-item-box detail-item-full">
+                            <span class="detail-item-label">Email Address</span>
+                            <span class="detail-item-value" id="detailEmail">--</span>
+                        </div>
+                        <div class="detail-item-box">
+                            <span class="detail-item-label">Phone</span>
+                            <span class="detail-item-value" id="detailPhone">--</span>
+                        </div>
+                        <div class="detail-item-box">
+                            <span class="detail-item-label">Website</span>
+                            <span class="detail-item-value" id="detailWebsite">--</span>
+                        </div>
+                        <div class="detail-item-box detail-item-full">
+                            <span class="detail-item-label">Address</span>
+                            <span class="detail-item-value" id="detailAddress">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer modal-footer-custom justify-content-between">
+                    <a id="btnMapLink" href="#" target="_blank" class="btn btn-outline-custom d-flex align-items-center gap-1">
+                        <i class="bi bi-map"></i>
+                        <span>View Coordinates</span>
+                    </a>
+                    <button type="button" class="btn btn-grad-primary" data-bs-dismiss="modal">Close Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
