@@ -385,14 +385,14 @@
                             <!-- Full Name -->
                             <div class="col-md-6">
                                 <label for="formFullName" class="form-label form-label-custom">Full Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control form-control-custom" id="formFullName" required placeholder="e.g. John Doe">
-                                <div class="invalid-feedback">Full name is required.</div>
+                                <input type="text" class="form-control form-control-custom" id="formFullName" required pattern="^[a-zA-Z\s]{3,50}$" placeholder="e.g. John Doe">
+                                <div class="invalid-feedback">Full name is required (3-50 characters, letters only).</div>
                             </div>
                             <!-- Username -->
                             <div class="col-md-6">
                                 <label for="formUsername" class="form-label form-label-custom">Username <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control form-control-custom" id="formUsername" required placeholder="e.g. johndoe99">
-                                <div class="invalid-feedback">Username is required.</div>
+                                <input type="text" class="form-control form-control-custom" id="formUsername" required pattern="^[a-zA-Z0-9_\.]{3,20}$" placeholder="e.g. johndoe99">
+                                <div class="invalid-feedback">Username is required (3-20 characters, alphanumeric/dots/underscores).</div>
                             </div>
                             <!-- Email -->
                             <div class="col-md-6">
@@ -403,19 +403,20 @@
                             <!-- Phone -->
                             <div class="col-md-6">
                                 <label for="formPhone" class="form-label form-label-custom">Phone Number <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control form-control-custom" id="formPhone" required placeholder="e.g. 1-770-736-8031 x56442">
-                                <div class="invalid-feedback">Phone number is required.</div>
+                                <input type="text" class="form-control form-control-custom" id="formPhone" required pattern="^[\d\s\-\+\(\)\.x]+$" placeholder="e.g. 1-770-736-8031 x56442">
+                                <div class="invalid-feedback">Please enter a valid phone number format.</div>
                             </div>
                             <!-- Website -->
                             <div class="col-md-6">
-                                <label for="formWebsite" class="form-label form-label-custom">Website</label>
-                                <input type="text" class="form-control form-control-custom" id="formWebsite" placeholder="e.g. example.com">
+                                <label for="formWebsite" class="form-label form-label-custom">Website <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formWebsite" required pattern="^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$" placeholder="e.g. example.com">
+                                <div class="invalid-feedback">Please enter a valid website URL or domain.</div>
                             </div>
                             <!-- Company -->
                             <div class="col-md-6">
                                 <label for="formCompany" class="form-label form-label-custom">Company Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control form-control-custom" id="formCompany" required placeholder="e.g. Deckow-Crist">
-                                <div class="invalid-feedback">Company name is required.</div>
+                                <input type="text" class="form-control form-control-custom" id="formCompany" required minlength="2" placeholder="e.g. Deckow-Crist">
+                                <div class="invalid-feedback">Company name is required (minimum 2 characters).</div>
                             </div>
 
                             <!-- Address profile section header -->
@@ -424,23 +425,27 @@
                             </div>
                             <!-- Street -->
                             <div class="col-md-6">
-                                <label for="formStreet" class="form-label form-label-custom">Street</label>
-                                <input type="text" class="form-control form-control-custom" id="formStreet" placeholder="e.g. Kulas Light">
+                                <label for="formStreet" class="form-label form-label-custom">Street <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formStreet" required minlength="3" placeholder="e.g. Kulas Light">
+                                <div class="invalid-feedback">Street address is required (minimum 3 characters).</div>
                             </div>
                             <!-- Suite -->
                             <div class="col-md-6">
-                                <label for="formSuite" class="form-label form-label-custom">Suite</label>
-                                <input type="text" class="form-control form-control-custom" id="formSuite" placeholder="e.g. Apt. 556">
+                                <label for="formSuite" class="form-label form-label-custom">Suite <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formSuite" required minlength="2" placeholder="e.g. Apt. 556">
+                                <div class="invalid-feedback">Suite / apartment details are required.</div>
                             </div>
                             <!-- City -->
                             <div class="col-md-6">
-                                <label for="formCity" class="form-label form-label-custom">City</label>
-                                <input type="text" class="form-control form-control-custom" id="formCity" placeholder="e.g. Gwenborough">
+                                <label for="formCity" class="form-label form-label-custom">City <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formCity" required pattern="^[a-zA-Z\s]{2,50}$" placeholder="e.g. Gwenborough">
+                                <div class="invalid-feedback">City name is required (letters only).</div>
                             </div>
                             <!-- Zipcode -->
                             <div class="col-md-6">
-                                <label for="formZipcode" class="form-label form-label-custom">Zipcode</label>
-                                <input type="text" class="form-control form-control-custom" id="formZipcode" placeholder="e.g. 92998-3874">
+                                <label for="formZipcode" class="form-label form-label-custom">Zipcode <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-custom" id="formZipcode" required pattern="^[\w\-\s]{3,10}$" placeholder="e.g. 92998-3874">
+                                <div class="invalid-feedback">Please enter a valid zipcode.</div>
                             </div>
                         </div>
                     </div>
